@@ -198,8 +198,8 @@ func (c *Context) FullPath() string {
 func (c *Context) Next() {
 	c.index++
 	for c.index < safeInt8(len(c.handlers)) {
-		if c.handlers[c.index] != nil {
-			c.handlers[c.index](c)
+		if h := c.handlers[c.index]; h != nil {
+			h(c)
 		}
 		c.index++
 	}
