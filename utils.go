@@ -130,7 +130,8 @@ func lastChar(str string) uint8 {
 }
 
 func nameOfFunction(f any) string {
-	return runtime.FuncForPC(reflect.ValueOf(f).Pointer()).Name()
+	name := runtime.FuncForPC(reflect.ValueOf(f).Pointer()).Name()
+	return name
 }
 
 func joinPaths(absolutePath, relativePath string) string {
