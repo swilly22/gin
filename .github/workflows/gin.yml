@@ -42,6 +42,7 @@ jobs:
               go test "./$pkg" -run "^($names)\$"
             done
           fi
+  # lint first
   lint:
     runs-on: ubuntu-latest
     steps:
